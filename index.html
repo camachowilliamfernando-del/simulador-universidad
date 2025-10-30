@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simuladores de Ingreso Universitario</title>
+  
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+  
+  <!-- Favicon corregido: debe ser .ico, .png o .svg -->
+  <link rel="icon" href="imag12es.jpg" type="image/png">
+  <!-- Si tienes .ico: <link rel="icon" href="imagenes/favicon.ico" type="image/x-icon"> -->
+</head>
+<body>
+
+  <!-- Fondo de estrellas animado -->
+  <div class="stars"></div>
+
+  <!-- Modal de Login -->
+  <div id="loginModal" class="modal active">
+    <div class="modal-content login-box">
+      <div class="logo-container">
+        <img src="imag12es.jpg" alt="Logo Simulador" class="login-logo">
+      </div>
+      <h2>Bienvenido al Simulador</h2>
+      <p class="login-subtitle">Ingresa tus datos para comenzar</p>
+      
+      <form id="loginForm" class="login-form">
+        <div class="input-group">
+          <input 
+            type="text" 
+            id="nombre" 
+            placeholder="Nombres y Apellidos" 
+            required 
+            autocomplete="name"
+          />
+          <input 
+            type="text" 
+            id="cedula" 
+            placeholder="Cédula (10 dígitos)" 
+            maxlength="10" 
+            pattern="\d{10}" 
+            required 
+            autocomplete="off"
+            inputmode="numeric"
+          />
+        </div>
+        <button type="submit" id="loginBtn" class="btn-primary">Ingresar al Sistema</button>
+        <p id="errorMsg" class="error-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Selección de Universidad -->
+  <main id="mainContent" class="container" style="display: none;">
+    <header class="main-header">
+      <img src="imag12es.jpg" alt="Logo Simulador" class="main-logo">
+      <h1>Simuladores Universitarios</h1>
+      <p class="subtitle">Elige tu universidad y practica con exámenes reales</p>
+    </header>
+
+    <section class="universities-grid">
+      <!-- ESPE -->
+      <article class="uni-card" data-university="ESPE">
+        <img src="descarga.png" alt="Logo ESPE" class="uni-logo">
+        <h3>ESPE</h3>
+        <p>Fuerzas Armadas</p>
+        <button class="start-btn btn-secondary">Iniciar Simulador</button>
+      </article>
+
+      <!-- EPN -->
+      <article class="uni-card" data-university="EPN">
+        <img src="descarga.jpg" alt="Logo EPN" class="uni-logo">
+        <h3>EPN</h3>
+        <p>Politécnica Nacional</p>
+        <button class="start-btn btn-secondary">Iniciar Simulador</button>
+      </article>
+
+      <!-- UCUENCA -->
+      <article class="uni-card" data-university="UCUENCA">
+        <img src="ucuenca.jpg" alt="Logo UCuenca" class="uni-logo">
+        <h3>UCUENCA</h3>
+        <p>Universidad de Cuenca</p>
+        <button class="start-btn btn-secondary">Iniciar Simulador</button>
+      </article>
+
+      <!-- UPS -->
+      <article class="uni-card" data-university="UPS">
+        <img src="ups.png" alt="Logo UPS" class="uni-logo">
+        <h3>UPS</h3>
+        <p>Politécnica Salesiana</p>
+        <button class="start-btn btn-secondary">Iniciar Simulador</button>
+      </article>
+    </section>
+  </main>
+
+  <!-- Pantalla de Examen -->
+  <section id="examScreen" class="exam-screen" style="display: none;" aria-hidden="true">
+    <header class="exam-header">
+      <div class="exam-info">
+        <h2 id="examTitle">Cargando examen...</h2>
+        <p>Pregunta <span id="currentQ">1</span> de <span id="totalQ">120</span></p>
+      </div>
+      <div class="exam-stats">
+        <div class="timer">Tiempo: <span id="timer">120:00</span></div>
+        <div class="warnings">Advertencias: <span id="warningCount">0</span>/3</div>
+      </div>
+    </header>
+
+    <div class="question-container" id="questionContainer" role="region" aria-live="polite">
+      <!-- Las preguntas se inyectan aquí con JS -->
+    </div>
+
+    <nav class="exam-footer">
+      <button id="prevBtn" class="nav-btn" disabled>Anterior</button>
+      <button id="nextBtn" class="nav-btn">Siguiente</button>
+      <button id="submitBtn" class="submit-btn" style="display:none;">Finalizar Examen</button>
+    </nav>
+  </section>
+
+  <!-- Resultados -->
+  <section id="resultsScreen" class="exam-screen" style="display: none;" aria-hidden="true">
+    <div class="results-container">
+      <img src="imag12es.jpg" alt="Logo Simulador" class="results-logo">
+      <h2>Resultados del Simulador</h2>
+      
+      <div class="score-card">
+        <h3>Puntaje: <span id="finalScore">0</span> / 120</h3>
+        <p id="percentage" class="percentage"></p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-item correct">
+          <span class="icon">Correctas</span>
+          <span id="correct">0</span>
+        </div>
+        <div class="summary-item incorrect">
+          <span class="icon">Incorrectas</span>
+          <span id="incorrect">0</span>
+        </div>
+        <div class="summary-item unanswered">
+          <span class="icon">Sin responder</span>
+          <span id="unanswered">0</span>
+        </div>
+      </div>
+
+      <div class="error-report">
+        <h3>Errores por área temática:</h3>
+        <div id="errorReport" class="error-list"></div>
+      </div>
+
+      <button id="restartBtn" class="restart-btn btn-primary">Volver al Inicio</button>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="scripts.js"></script>
+</body>
+</html>
